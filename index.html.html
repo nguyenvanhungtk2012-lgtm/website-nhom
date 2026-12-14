@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thành viên nhóm | Dự án học tập</title>
+  <style>
+    :root {
+      --ink: #17233b;
+      --muted: #64748b;
+      --blue: #4169e1;
+      --violet: #8067e8;
+      --paper: #ffffff;
+      --line: #e8edf5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #f5f7ff;
+      line-height: 1.6;
+    }
+    .hero {
+      color: white;
+      padding: 26px max(6vw, 22px) 76px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 23%),
+        radial-gradient(circle at 12% 90%, rgba(255,255,255,.14), transparent 26%),
+        linear-gradient(125deg, #315bd8, #7558d9 65%, #9271e9);
+    }
+    nav {
+      max-width: 1100px; margin: auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    nav a { color: white; text-decoration: none; margin-left: 22px; font-size: .95rem; opacity: .92; }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+    .hero-content { max-width: 1100px; margin: 74px auto 0; }
+    .eyebrow {
+      display: inline-block; padding: 7px 13px; border-radius: 99px;
+      background: rgba(255,255,255,.17); font-size: .84rem; font-weight: 700;
+      letter-spacing: .5px;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.08; margin: 20px 0 16px; }
+    .hero p { max-width: 620px; font-size: 1.1rem; color: rgba(255,255,255,.9); margin: 0; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-block; padding: 12px 19px; border-radius: 12px;
+      font-weight: 700; text-decoration: none; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: white; color: #405fd0; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
+    main { max-width: 1100px; margin: -34px auto 0; padding: 0 22px 70px; }
+    .intro-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      background: white; padding: 20px; border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(35,55,110,.10);
+    }
+    .stat { padding: 8px 14px; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font-size: 1.55rem; color: var(--blue); }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    section { padding-top: 66px; }
+    .section-heading { margin-bottom: 23px; }
+    .section-heading .kicker { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.35rem); margin: 5px 0 7px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .table-wrap {
+      overflow-x: auto; background: white; border-radius: 18px;
+      box-shadow: 0 10px 32px rgba(35,55,110,.07); border: 1px solid var(--line);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { text-align: left; padding: 19px 22px; border-bottom: 1px solid var(--line); }
+    th { background: #f0f3ff; color: #4359a8; font-size: .88rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafbff; }
+    td:first-child { font-weight: 700; }
+    .names { color: #334155; }
+    .status {
+      display: inline-block; color: #147a55; background: #e8f8f1;
+      padding: 5px 10px; border-radius: 99px; font-size: .82rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .tool-card {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 25px; box-shadow: 0 10px 30px rgba(35,55,110,.06);
+    }
+    .tool-icon {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 15px; color: white; font-size: 1.15rem; font-weight: 900;
+      background: linear-gradient(135deg, #4169e1, #8a6be8); margin-bottom: 17px;
+    }
+    .tool-card:nth-child(2) .tool-icon { background: linear-gradient(135deg, #159b83, #55b8a1); }
+    .tool-card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .tool-card p { color: var(--muted); margin: 0; }
+    .note {
+      margin-top: 18px; padding: 17px 20px; border-radius: 14px;
+      background: #eef2ff; color: #40518f; font-size: .93rem;
+    }
+    footer { text-align: center; color: #7b879b; padding: 28px 20px 38px; font-size: .9rem; }
+    @media (max-width: 680px) {
+      nav { align-items: flex-start; flex-direction: column; }
+      nav a { margin: 0 15px 0 0; }
+      .hero-content { margin-top: 55px; }
+      .intro-strip { grid-template-columns: 1fr; gap: 5px; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; }
+      .stat:last-child { border-bottom: 0; }
+      .tools-grid { grid-template-columns: 1fr; }
+      section { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <nav>
+      <div class="brand">✦ NHÓM CHÚNG MÌNH</div>
+      <div>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#phan-cong">Phân công</a>
+        <a href="#cong-cu">Công cụ</a>
+      </div>
+    </nav>
+    <div class="hero-content" id="gioi-thieu">
+      <span class="eyebrow">DỰ ÁN HỌC TẬP • LÀM VIỆC NHÓM</span>
+      <h1>Mỗi thành viên<br>một thế mạnh.</h1>
+      <p>Chào mừng bạn đến với trang giới thiệu nhóm! Đây là nơi tổng hợp các nhiệm vụ, thành viên phụ trách và công cụ đã hỗ trợ nhóm hoàn thành sản phẩm.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#phan-cong">Xem phân công ↓</a>
+        <a class="btn btn-outline" href="#cong-cu">Công cụ nhóm sử dụng</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-strip" aria-label="Tổng quan nhóm">
+      <div class="stat"><strong>4</strong><span>Nhóm nhiệm vụ</span></div>
+      <div class="stat"><strong>9</strong><span>Lượt thành viên được phân công*</span></div>
+      <div class="stat"><strong>2</strong><span>Công cụ hỗ trợ</span></div>
+    </div>
+
+    <section id="phan-cong">
+      <div class="section-heading">
+        <div class="kicker">Teamwork</div>
+        <h2>Bảng phân công nhiệm vụ</h2>
+        <p>Mỗi người cùng đóng góp để hoàn thành sản phẩm chung.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nhiệm vụ</th><th>Phụ trách</th><th>Ghi chú</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tìm tư liệu và ảnh</td><td class="names">Cương, Hoàng</td><td><span class="status">✓ Thực hiện tốt</span></td></tr>
+            <tr><td>Viết nội dung poster</td><td class="names">Trúc, Tiên, Na</td><td><span class="status">✓ Thực hiện tốt</span></td></tr>
+            <tr><td>Thiết kế và trình bày</td><td class="names">Hân, Khang, Anh</td><td><span class="status">✓ Thực hiện tốt</span></td></tr>
+            <tr><td>Thuyết minh trực tiếp</td><td class="names">Hưng, Huy</td><td><span class="status">✓ Thực hiện tốt</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cong-cu">
+      <div class="section-heading">
+        <div class="kicker">Tools we used</div>
+        <h2>Công cụ hỗ trợ thực hiện</h2>
+        <p>Nhóm sử dụng các công cụ AI để tham khảo thông tin và hỗ trợ quá trình xây dựng nội dung.</p>
+      </div>
+      <div class="tools-grid">
+        <article class="tool-card">
+          <div class="tool-icon">GPT</div>
+          <h3>ChatGPT</h3>
+          <p>Hỗ trợ gợi ý ý tưởng, giải thích thông tin, xây dựng và chỉnh sửa nội dung để nhóm tham khảo trong quá trình thực hiện dự án.</p>
+        </article>
+        <article class="tool-card">
+          <div class="tool-icon">✦</div>
+          <h3>Gemini</h3>
+          <p>Hỗ trợ tìm hiểu chủ đề, tổng hợp thông tin, đề xuất cách trình bày và mở rộng ý tưởng cho sản phẩm của nhóm.</p>
+        </article>
+      </div>
+      <div class="note">Lưu ý: Nội dung do công cụ AI gợi ý cần được các thành viên kiểm tra, chọn lọc và chỉnh sửa trước khi đưa vào sản phẩm.</div>
+    </section>
+  </main>
+
+  <footer>© 2026 • Trang giới thiệu thành viên nhóm • Cùng nhau học hỏi và sáng tạo.</footer>
+</body>
+</html>
